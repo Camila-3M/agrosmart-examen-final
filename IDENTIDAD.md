@@ -39,7 +39,7 @@ se busca en una tabla.
 ## Defensa oral
 
 - **Enlace al video (5 min, cámara + pantalla):** https://youtu.be/wkS_X9U2WdU
-- **Plataforma:** Youtube
+- **Plataforma:** Youtube 
 - **Acceso verificado en incógnito:** Sí
 - **Duración real:** 5:48
 
