@@ -170,28 +170,78 @@ corren sin necesidad de PostgreSQL ni conexión a internet.
 curl http://localhost:8158/api/productos
 ```
 ```
-[PEGAR AQUÍ la salida real]
+StatusCode        : 200
+StatusDescription : OK
+Content           : [{"id":1,"nombre":"QUINUA ORGANICA DE ALTURA","categoria":"Quinua","precioUsd":4.50,"correosNotificacion":["ventas@agrosmart.ec","pedidos@agrosmart.ec"]},{"id":2,"nombre":"QUINUA BLANCA PREMIUM","cate...
+RawContent        : HTTP/1.1 200 OK
+                    transfer-encoding: chunked
+                    Content-Type: application/json
+                    
+                    [{"id":1,"nombre":"QUINUA ORGANICA DE ALTURA","categoria":"Quinua","precioUsd":4.50,"correosNotificacion":["ventas@agrosm...
+Forms             : {}
+Headers           : {[transfer-encoding, chunked], [Content-Type, application/json]}
+Images            : {}
+InputFields       : {}
+Links             : {}
+ParsedHtml        : mshtml.HTMLDocumentClass
+RawContentLength  : 410
 ```
 
 ```bash
 curl http://localhost:8158/api/productos/1
 ```
 ```
-[PEGAR AQUÍ la salida real]
+StatusCode        : 200                                                                                                                                                                                                          
+StatusDescription : OK
+Content           : {"id":1,"nombre":"Quinua organica de altura","categoria":"Quinua","precioUsd":4.50,"correosNotificacion":["ventas@agrosmart.ec","pedidos@agrosmart.ec"]}
+RawContent        : HTTP/1.1 200 OK
+                    Content-Length: 152
+                    Content-Type: application/json
+                    
+                    {"id":1,"nombre":"Quinua organica de altura","categoria":"Quinua","precioUsd":4.50,"correosNotificacion":["ventas@agrosmart.ec",...
+Forms             : {}
+Headers           : {[Content-Length, 152], [Content-Type, application/json]}
+Images            : {}
+InputFields       : {}
+Links             : {}
+ParsedHtml        : mshtml.HTMLDocumentClass
+RawContentLength  : 152
 ```
 
 ```bash
 curl -i http://localhost:8158/api/productos/9999
 ```
 ```
-[PEGAR AQUÍ la salida real — debe mostrar HTTP/1.1 404 Not Found]
+cmdlet Invoke-WebRequest en la posición 1 de la canalización de comandos
+Proporcione valores para los parámetros siguientes:
+Uri: 
+curl : No se encuentra la unidad. No existe ninguna unidad con el nombre 'http'.
+En línea: 1 Carácter: 1
++ curl -i http://localhost:8158/api/productos/9999
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (http:String) [Invoke-WebRequest], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.InvokeWebRequestCommand
 ```
 
 ```bash
 curl "http://localhost:8158/api/agrosmart/publicidad?producto=Quinua%20organica%20de%20altura&audiencia=tiendas%20de%20alimentaci%C3%B3n%20saludable"
 ```
 ```
-[PEGAR AQUÍ la salida real]
+StatusCode        : 200
+StatusDescription : OK
+Content           : "Quinua orgánica de altura: el superalimento que tus clientes aman. ¡Salud en cada bocado!"
+RawContent        : HTTP/1.1 200 OK
+                    Content-Length: 93
+                    Content-Type: text/plain;charset=UTF-8
+                    
+                    "Quinua orgánica de altura: el superalimento que tus clientes aman. ¡Salud en cada bocado!"
+Forms             : {}
+Headers           : {[Content-Length, 93], [Content-Type, text/plain;charset=UTF-8]}
+Images            : {}
+InputFields       : {}
+Links             : {}
+ParsedHtml        : mshtml.HTMLDocumentClass
+RawContentLength  : 93
 ```
 
 El id inexistente responde `404` porque `buscarPorId` termina en
